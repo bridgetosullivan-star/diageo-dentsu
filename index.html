@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diageo x dentsu: Website Review Draft</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0b; --bg2:#141414; --bg3:#1b1b1b; --fg:#f5f5f2; --mute:#a3a3a0; --dim:#666;
+    --blue:#8fbfe8; --teal:#8fbfe8; --red:#e30613; --line:#262626;
+    --font:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+    --gutter:clamp(1.25rem,5vw,4.5rem);
+    --ease:cubic-bezier(.2,.7,.1,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:4rem}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  h1,h2,h3,h4{margin:0;font-weight:700;line-height:1;letter-spacing:-.035em}
+  p{margin:0}
+  ::selection{background:var(--red);color:#fff}
+  .wrap{width:min(100% - 2*var(--gutter),1280px);margin-inline:auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:1.5rem}
+  .eyebrow::before{content:"";width:2.2rem;height:2px;background:var(--red)}
+  .display{font-size:clamp(3rem,8.2vw,7.6rem);font-weight:800;letter-spacing:-.045em;line-height:.92}
+  .display .c{color:var(--blue)}
+  .display .t{color:var(--blue)}
+  .lede{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--mute);max-width:52ch;margin-top:1.5rem}
+  section{position:relative;padding:clamp(5rem,11vw,9rem) 0}
+
+  /* Draft banner + progress */
+  .draft{background:var(--red);color:#fff;text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.55rem 1rem}
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(0);z-index:100}
+
+  /* Nav */
+  nav.site{position:sticky;top:0;z-index:50;background:rgba(11,11,11,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav.site .wrap{display:flex;align-items:center;gap:1.75rem;min-height:3.75rem;overflow-x:auto;scrollbar-width:none}
+  nav.site .wrap::-webkit-scrollbar{display:none}
+  nav.site a{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--mute);white-space:nowrap;transition:color .2s}
+  nav.site a:hover{color:var(--fg)}
+  nav.site .brand{display:flex;align-items:center;gap:.6rem;margin-right:auto;text-decoration:none;flex:0 0 auto}
+  nav.site .brand .nb-diageo{height:17px;width:auto}
+  nav.site .brand .nb-dentsu{height:20px;width:auto}
+  nav.site .brand .nb-x{font-size:.8rem;color:var(--mute);font-weight:300}
+
+  /* Hero */
+  .hero{position:relative;height:100vh;min-height:460px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center}
+  .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.6))}
+  .hero-inner{position:relative;padding:1rem}
+  .hero-logos{display:flex;align-items:center;justify-content:center;gap:clamp(.75rem,2vw,1.5rem)}
+  .hero-logos .diageo{height:clamp(2.2rem,6vw,4.2rem);width:auto}
+  .hero-logos .dentsu{height:clamp(2.6rem,7vw,5rem);width:auto}
+  .hero-logos .x{font-size:clamp(1rem,2vw,1.5rem);color:#fff;font-weight:300}
+  .hero-sub{margin-top:2rem;font-size:clamp(.85rem,1.6vw,1.05rem);letter-spacing:.2em;text-transform:uppercase;color:#fff}
+
+  /* Marquee strip */
+  .strip{background:var(--red);color:#fff;overflow:hidden;padding:1.1rem 0;transform:rotate(-1.5deg);margin:-1.5rem -2% 0;position:relative;z-index:2}
+  .strip-track{display:flex;gap:3rem;width:max-content;animation:marq 40s linear infinite;align-items:center}
+  .strip:hover .strip-track{animation-play-state:paused}
+  .strip span{font-size:clamp(1.4rem,3vw,2.4rem);font-weight:800;letter-spacing:-.03em;white-space:nowrap;text-transform:uppercase}
+  .strip b{font-weight:300;opacity:.7}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* Logo marquee */
+  .logos{overflow:hidden;padding:3.5rem 0;border-bottom:1px solid var(--line)}
+  .logos-track{display:flex;gap:4.5rem;width:max-content;align-items:center;animation:marq 60s linear infinite}
+  .logos:hover .logos-track{animation-play-state:paused}
+  .logos-track img{height:38px;width:auto;max-width:none;opacity:.75;transition:opacity .3s}
+  .logos-track img:hover{opacity:1}
+
+  /* Understand */
+  .understand{background:#000;overflow:hidden;padding-top:clamp(7rem,14vw,11rem)}
+  .understand .bg{position:absolute;inset:-12% 0;background:url("img/bg3.jpg") center/cover no-repeat;opacity:.45;will-change:transform}
+  .understand .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0b0b0b 0%,rgba(0,0,0,.55) 25%,rgba(0,0,0,.6) 75%,#0b0b0b 100%)}
+  .understand .wrap{position:relative}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);margin-top:4rem}
+  .stat .num{font-size:clamp(7rem,20vw,17rem);font-weight:900;line-height:.8;letter-spacing:-.06em;color:var(--blue);font-variant-numeric:tabular-nums}
+  .stat .unit{display:inline-block;margin-top:1.2rem;font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+  .stat .desc{margin-top:.8rem;font-size:clamp(1.15rem,1.7vw,1.4rem);font-weight:500;max-width:24ch;line-height:1.4}
+  .points{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:clamp(4rem,9vw,7rem)}
+  .point{position:relative;background:rgba(20,20,20,.7);backdrop-filter:blur(6px);border:1px solid #2a2a2a;padding:clamp(1.75rem,3vw,2.5rem);transition:transform .5s var(--ease),border-color .3s}
+  .point:hover{transform:translateY(-6px);border-color:var(--red)}
+  .point .n{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:.95rem;padding:.4rem .65rem;line-height:1}
+  .point p{margin-top:1.4rem;font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:500;line-height:1.45}
+
+  /* Team */
+  .team-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+  .region{margin-top:4rem}
+  .region-label{display:flex;align-items:center;gap:1rem;font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:800;letter-spacing:-.03em;margin-bottom:1.75rem}
+  .region-label::after{content:"";flex:1;height:1px;background:var(--line)}
+  .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2.5rem 1.25rem}
+  .person{margin:0;text-align:left;transition:transform .5s var(--ease)}
+  .person:hover{transform:translateY(-6px)}
+  .person img{width:100%;max-width:150px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;background:var(--bg3);transition:box-shadow .4s}
+  .person:hover img{box-shadow:0 0 0 2px var(--red),0 0 0 6px var(--bg)}
+  .person figcaption{margin-top:1rem}
+  .person strong{display:block;font-weight:700;font-size:1rem;letter-spacing:-.01em;line-height:1.25}
+  .person span{display:block;font-size:.7rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-top:.4rem;line-height:1.4}
+
+  /* Awards */
+  .awards{background:var(--bg2)}
+  .awards-layout{display:grid;grid-template-columns:5fr 7fr;gap:clamp(3rem,7vw,7rem);align-items:start}
+  .awards-sticky{position:sticky;top:6rem}
+  .awards-sticky .display{font-size:clamp(2.2rem,4.2vw,4.1rem)}
+  .awards-sticky .lede{margin-top:2rem}
+  .award-col{margin-bottom:3.5rem}
+  .award-col h3{font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);padding-bottom:1rem;border-bottom:1px solid #333;margin-bottom:0}
+  .award-col ul{list-style:none;margin:0;padding:0}
+  .award-col li{display:grid;grid-template-columns:150px 1fr;gap:1.5rem;align-items:center;padding:1.25rem 0;border-bottom:1px solid #252525;transition:padding .4s var(--ease)}
+  .award-col li:hover{padding-left:.75rem}
+  .award-logo{height:52px;display:flex;align-items:center}
+  .award-logo img{max-height:52px;max-width:150px;width:auto;height:auto;object-fit:contain;object-position:left center}
+  .award-col p{font-size:.95rem;color:#c4c4c0;line-height:1.45;font-weight:500}
+
+  /* Presentation */
+  .viewer{margin-top:3rem;background:#000;border:1px solid #2a2a2a;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+  .viewer-stage{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#000}
+  .viewer-stage img{width:100%;height:100%;object-fit:contain;display:block}
+  .viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1rem;border-top:1px solid #2a2a2a;background:var(--bg2)}
+  .viewer-bar button{background:var(--fg);color:#000;border:0;padding:.7rem 1.2rem;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;border-radius:999px;transition:background .2s,color .2s}
+  .viewer-bar button:hover{background:var(--red);color:#fff}
+  .viewer-bar button:disabled{opacity:.25;cursor:default;background:var(--fg);color:#000}
+  .viewer-bar span{font-size:.85rem;color:var(--mute);font-weight:600;font-variant-numeric:tabular-nums}
+
+
+  /* In the news */
+  .news{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem}
+  .news-card{position:relative;display:flex;flex-direction:column;background:var(--bg2);border:1px solid #242424;text-decoration:none;color:inherit;overflow:hidden;transition:transform .5s var(--ease),border-color .3s,background .3s}
+  .news-card:hover,html.js .news-card.rv.in:hover{transform:translateY(-6px);border-color:#3a3a3a;background:#181818}
+  .news-card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease);z-index:2}
+  .news-card:hover::before{transform:scaleX(1)}
+  .news-card.featured{grid-column:1 / -1;flex-direction:row}
+  .news-thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#17222e,#0b0b0b);overflow:hidden;flex:0 0 auto}
+  .news-card.featured .news-thumb{width:52%;aspect-ratio:auto;min-height:320px}
+  .news-thumb .fb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.35)}
+  .news-thumb img{position:relative;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+  .news-card:hover .news-thumb img{transform:scale(1.05)}
+  .news-body{padding:1.5rem 1.6rem 1.6rem;display:flex;flex-direction:column;gap:.85rem;flex:1}
+  .news-card.featured .news-body{padding:2.5rem 2.75rem;justify-content:center}
+  .news-card .outlet{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+  .news-card h4{font-size:clamp(1.15rem,1.7vw,1.5rem);font-weight:700;line-height:1.22;letter-spacing:-.025em}
+  .news-card.featured h4{font-size:clamp(1.5rem,2.8vw,2.4rem)}
+  .news-card .desc{font-size:.92rem;color:#bdbdb8;line-height:1.5}
+  .news-card .feat{font-size:.85rem;color:var(--mute);margin-top:auto;padding-top:.9rem;border-top:1px solid #2a2a2a;font-weight:500}
+  @media (max-width:980px){
+    .news{grid-template-columns:1fr 1fr}
+    .news-card.featured{flex-direction:column}
+    .news-card.featured .news-thumb{width:100%;min-height:0;aspect-ratio:16/9}
+  }
+  @media (max-width:600px){ .news{grid-template-columns:1fr} }
+
+
+  .lede a.dl{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+  .lede a.dl:hover{color:var(--red)}
+  /* Team map */
+  .tmap{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#0b0b0b;border:1px solid #262626;margin-top:2.5rem;user-select:none}
+  .tmap-layer{position:absolute;inset:0;transform-origin:0 0;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+  .tmap-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+  .rlabel{position:absolute;font-size:clamp(.6rem,.9vw,.8rem);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);white-space:nowrap;pointer-events:none;transform:translateY(-100%);margin-top:-.4rem}
+  .pp{position:absolute;margin:0;aspect-ratio:1/1;pointer-events:none;transition:transform .6s var(--ease)}
+  .pp img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 1px rgba(143,191,232,.7)}
+  .pn{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);width:max-content;max-width:86px;text-align:center;opacity:0;transition:opacity .6s .2s;pointer-events:none}
+  .pn strong{display:block;font-size:10px;white-space:normal;font-weight:700;line-height:1.2;color:#fff;text-shadow:0 1px 3px #000}
+  .pn span{display:block;white-space:normal;font-size:6.8px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#cfd8e3;line-height:1.3;margin-top:2px;text-shadow:0 1px 3px #000}
+  .tmap.zoom .pn{opacity:1}
+  .tmap.zoom .pp:hover{transform:scale(1.25);z-index:2}
+  .tmap-hit{position:absolute;inset:0}
+  .hit{position:absolute;background:transparent;border:0;padding:0;margin:0;cursor:zoom-in;font:inherit;color:transparent}
+  .hit:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+  .tmap-ctrl{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1.1rem;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none}
+  .tmap-ctrl > *{pointer-events:auto}
+  .tmap-hint{font-size:.8rem;color:var(--mute);font-weight:600}
+  .tmap-reset{background:var(--fg);color:#000;border:0;padding:.55rem 1rem;font:inherit;font-size:.8rem;font-weight:700;border-radius:999px;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+  .tmap.zoom .tmap-reset{opacity:1;visibility:visible}
+  .tmap-reset:hover{background:var(--red);color:#fff}
+  .tcap{position:absolute;left:1.1rem;bottom:3.4rem;right:6rem;z-index:3;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+  .tcap.on{opacity:1;transform:none}
+  .tcap strong{display:block;font-size:1.05rem;font-weight:700;letter-spacing:-.01em;color:#fff}
+  .tcap span{display:block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-top:.2rem}
+  @media (max-width:700px){.pn{display:none}.rlabel{font-size:.55rem}.tmap-hint{display:none}}
+
+  /* Thought leadership */
+  .tl{list-style:none;margin:3.5rem 0 0;padding:0;counter-reset:tl}
+  .tl li{display:grid;grid-template-columns:clamp(4rem,9vw,8rem) 1fr;gap:1.5rem;align-items:center;padding:clamp(1.4rem,2.6vw,2.1rem) 0;border-top:1px solid #2a2a2a;transition:padding .5s var(--ease),background .4s}
+  .tl li:last-child{border-bottom:1px solid #2a2a2a}
+  .tl li:hover{padding-left:1.25rem;background:linear-gradient(90deg,rgba(227,6,19,.09),transparent 60%)}
+  .tl .i{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:900;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px #555;transition:color .4s,-webkit-text-stroke-color .4s}
+  .tl li:hover .i{color:var(--blue);-webkit-text-stroke-color:var(--blue)}
+  .tl .t{font-size:clamp(1.15rem,2vw,1.6rem);font-weight:600;line-height:1.3;letter-spacing:-.02em}
+
+  footer{padding:3rem 0 2.5rem;border-top:1px solid var(--line);color:var(--dim);font-size:.8rem;font-weight:500}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  /* Back to top */
+  .totop{display:inline-flex;align-items:center;gap:.6rem;color:var(--fg);text-decoration:none;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid #3a3a3a;padding:.6rem .9rem;border-radius:999px;transition:background .25s,color .25s,border-color .25s}
+  .totop:hover{background:var(--red);border-color:var(--red);color:#fff}
+  .totop svg{transition:transform .3s var(--ease)}
+  .totop:hover svg{transform:translateY(-3px)}
+  /* Reveal on scroll (only when JS is running) */
+  html.js .rv{opacity:0;transform:translateY(48px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+  html.js .rv.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .stats{grid-template-columns:1fr}
+    .points{grid-template-columns:1fr}
+    .awards-layout{grid-template-columns:1fr}
+    .awards-sticky{position:static}
+    .news{grid-template-columns:1fr}
+    .scroll-cue{display:none}
+  }
+  @media (max-width:560px){
+    .award-col li{grid-template-columns:1fr;gap:.75rem}
+    .people{grid-template-columns:repeat(2,1fr)}
+    .hero{min-height:620px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .strip-track,.logos-track,.scroll-cue i{animation:none}
+    html.js .rv{opacity:1;transform:none;transition:none}
+    .hero video{display:none}
+  }
+
+  /* Thought leadership cards */
+  .tl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:3.5rem}
+  .tl-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--bg2);border:1px solid #242424;overflow:hidden;transition:transform .5s var(--ease),border-color .3s,background .3s}
+  .tl-card:hover,html.js .tl-card.rv.in:hover{transform:translateY(-6px);border-color:#3a3a3a;background:#181818}
+  .tl-cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b0b0b}
+  .tl-cover img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .8s var(--ease)}
+  .tl-card:hover .tl-cover img{transform:scale(1.04)}
+  .tl-cover.c2{background:linear-gradient(135deg,#2a1518 0%,#0b0b0b 70%)}
+  .tl-cover.c3{background:linear-gradient(135deg,#142231 0%,#0b0b0b 70%)}
+  .tl-cover.c4{background:linear-gradient(135deg,#2a1518 0%,#0b0b0b 70%)}
+  .tl-cover .series{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+  .tl-cover .big{font-size:clamp(1.8rem,3.6vw,2.8rem);font-weight:900;letter-spacing:-.04em;line-height:.95;color:#fff}
+  .tl-cover .num{position:absolute;right:clamp(1rem,2vw,1.6rem);bottom:clamp(.5rem,1vw,.8rem);font-size:clamp(4rem,9vw,7rem);font-weight:900;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18)}
+  .tl-cover::after{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--red)}
+  .tl-body{padding:1.5rem 1.6rem 1.7rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
+  .tl-body .t{font-size:clamp(1.15rem,1.7vw,1.4rem);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+  .tl-body .m{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-top:auto}
+  @media (max-width:760px){.tl-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav class="site" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Diageo x dentsu, back to top"><img class="nb-diageo" src="img/logo_diageo.webp" alt="Diageo"><span class="nb-x">x</span><img class="nb-dentsu" src="img/logo_dentsu.webp" alt="dentsu"></a>
+    <a href="#understand">Understand</a>
+    <a href="#team">Team</a>
+    <a href="#awards">Awards</a>
+    <a href="#presentation">RFP Submission</a>
+    <a href="#news">In the news</a>
+    <a href="#thought">Thought leadership</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <video autoplay muted loop playsinline aria-hidden="true"><source src="media/hero.webm" type="video/webm"><source src="media/hero.mp4" type="video/mp4"></video>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="hero-logos">
+      <img class="diageo" src="img/logo_diageo.webp" alt="Diageo">
+      <span class="x">x</span>
+      <img class="dentsu" src="img/logo_dentsu.webp" alt="dentsu">
+    </div>
+    <p class="hero-sub">Global Influencer Operating Model</p>
+  </div>
+</header>
+
+<div class="logos" aria-hidden="true"><div class="logos-track"><img src="awards/aw_Americas_0.webp" alt=""><img src="awards/aw_Americas_1.webp" alt=""><img src="awards/aw_Americas_2.webp" alt=""><img src="awards/aw_Americas_3.webp" alt=""><img src="awards/aw_Americas_4.webp" alt=""><img src="awards/aw_EMEA_0.webp" alt=""><img src="awards/aw_EMEA_1.webp" alt=""><img src="awards/aw_EMEA_2.webp" alt=""><img src="awards/aw_EMEA_3.webp" alt=""><img src="awards/aw_EMEA_4.webp" alt=""><img src="awards/aw_LAC_0.webp" alt=""><img src="awards/aw_LAC_1.webp" alt=""><img src="awards/aw_LAC_2.webp" alt=""><img src="awards/aw_LAC_3.webp" alt=""><img src="awards/aw_LAC_4.webp" alt=""><img src="awards/aw_APAC_0.webp" alt=""><img src="awards/aw_APAC_1.webp" alt=""><img src="awards/aw_APAC_2.webp" alt=""><img src="awards/aw_APAC_3.webp" alt=""><img src="awards/aw_APAC_4.webp" alt=""></div></div>
+
+
+<section class="understand" id="understand">
+  <div class="bg" id="parallax-bg" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow rv">We understand your business</span>
+    <h2 class="display rv">Built on <span class="c">25 years</span> of trust.</h2>
+    <div class="stats">
+      <div class="stat rv">
+        <div class="num" data-count="25">25</div>
+        <span class="unit">Years</span>
+        <p class="desc">of working as Diageo’s agency partner.</p>
+      </div>
+      <div class="stat rv" style="--d:.15s">
+        <div class="num" data-count="250">250</div>
+        <span class="unit">DC members</span>
+        <p class="desc">working on Diageo today.</p>
+      </div>
+    </div>
+    <div class="points">
+      <div class="point rv">
+        <span class="n">01</span>
+        <p>We have strong relationships in your biggest market with distributors and key accounts and a deep understanding of how they operate.</p>
+      </div>
+      <div class="point rv" style="--d:.15s">
+        <span class="n">02</span>
+        <p>Our experience spans across marketing disciplines including experiential, shopper and commercial programmes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="team-head">
+      <div>
+        <span class="eyebrow rv">Our global team</span>
+        <h2 class="display rv">The team behind<br><span class="t">today’s work</span></h2>
+      </div>
+    </div>
+    <div class="tmap" id="tmap"><div class="tmap-layer" id="tlayer"><img class="tmap-bg" src="team/team_map.webp" alt=""><span class="rlabel" style="left:3.0%;top:20.6%">United States</span><span class="rlabel" style="left:32.2%;top:61.5%">LAC</span><span class="rlabel" style="left:54.6%;top:24.2%">UK &amp; EMEA</span><span class="rlabel" style="left:87.2%;top:21.3%">APAC</span><figure class="pp" data-name="Phil Gaughran" data-role="CEO, DENTSU CREATIVE AMERICAS" style="left:4.5%;top:24.53%;width:4.4%"><img src="team/team_00.webp" alt=""><figcaption class="pn"><strong>Phil Gaughran</strong><span>CEO, DENTSU CREATIVE AMERICAS</span></figcaption></figure><figure class="pp" data-name="Tanya Kesmodel" data-role="EVP, CLIENT LEADERSHIP" style="left:12.3%;top:24.53%;width:4.4%"><img src="team/team_01.webp" alt=""><figcaption class="pn"><strong>Tanya Kesmodel</strong><span>EVP, CLIENT LEADERSHIP</span></figcaption></figure><figure class="pp" data-name="Sadie Schabdach" data-role="EVP, INFLUENCER MARKETING" style="left:20.1%;top:24.53%;width:4.4%"><img src="team/team_02.webp" alt=""><figcaption class="pn"><strong>Sadie Schabdach</strong><span>EVP, INFLUENCER MARKETING</span></figcaption></figure><figure class="pp" data-name="Rasheed Bulsara" data-role="SVP, CLIENT LEADERSHIP" style="left:4.5%;top:39.47%;width:4.4%"><img src="team/team_03.webp" alt=""><figcaption class="pn"><strong>Rasheed Bulsara</strong><span>SVP, CLIENT LEADERSHIP</span></figcaption></figure><figure class="pp" data-name="Gary Orellana" data-role="SVP, INFLUENCER MARKETING" style="left:12.3%;top:39.47%;width:4.4%"><img src="team/team_04.webp" alt=""><figcaption class="pn"><strong>Gary Orellana</strong><span>SVP, INFLUENCER MARKETING</span></figcaption></figure><figure class="pp" data-name="Jackie Salazar" data-role="DIRECTOR, CLIENT OPERATIONS" style="left:20.1%;top:39.47%;width:4.4%"><img src="team/team_05.webp" alt=""><figcaption class="pn"><strong>Jackie Salazar</strong><span>DIRECTOR, CLIENT OPERATIONS</span></figcaption></figure><figure class="pp" data-name="Laura Crow" data-role="DIRECTOR, CLIENT OPERATIONS" style="left:4.5%;top:54.4%;width:4.4%"><img src="team/team_06.webp" alt=""><figcaption class="pn"><strong>Laura Crow</strong><span>DIRECTOR, CLIENT OPERATIONS</span></figcaption></figure><figure class="pp" data-name="Sarah Heineman" data-role="VP, SOCIAL COMMERCE" style="left:12.3%;top:54.4%;width:4.4%"><img src="team/team_07.webp" alt=""><figcaption class="pn"><strong>Sarah Heineman</strong><span>VP, SOCIAL COMMERCE</span></figcaption></figure><figure class="pp" data-name="Jessica Tamsedge" data-role="CEO, DENTSU CREATIVE | UK" style="left:56.1%;top:27.73%;width:4.4%"><img src="team/team_08.webp" alt=""><figcaption class="pn"><strong>Jessica Tamsedge</strong><span>CEO, DENTSU CREATIVE | UK</span></figcaption></figure><figure class="pp" data-name="Julie Chadwick" data-role="MANAGING DIRECTOR | EMEA" style="left:63.9%;top:27.73%;width:4.4%"><img src="team/team_09.webp" alt=""><figcaption class="pn"><strong>Julie Chadwick</strong><span>MANAGING DIRECTOR | EMEA</span></figcaption></figure><figure class="pp" data-name="Joseph Newcombe" data-role="GLOBAL SOLUTIONS, DATA &amp; TECH | UK" style="left:48.3%;top:42.67%;width:4.4%"><img src="team/team_10.webp" alt=""><figcaption class="pn"><strong>Joseph Newcombe</strong><span>GLOBAL SOLUTIONS, DATA &amp; TECH | UK</span></figcaption></figure><figure class="pp" data-name="Felix Wissen" data-role="INFLUENCER MKT DIRECTOR | NLD" style="left:56.1%;top:42.67%;width:4.4%"><img src="team/team_11.webp" alt=""><figcaption class="pn"><strong>Felix Wissen</strong><span>INFLUENCER MKT DIRECTOR | NLD</span></figcaption></figure><figure class="pp" data-name="Jose Felix Arranz Munoz" data-role="CLIENT DIRECTOR, ESP" style="left:63.9%;top:42.67%;width:4.4%"><img src="team/team_12.webp" alt=""><figcaption class="pn"><strong>Jose Felix Arranz Munoz</strong><span>CLIENT DIRECTOR, ESP</span></figcaption></figure><figure class="pp" data-name="Matthieu Porta" data-role="DEPUTY HEAD OF TSL | FRA" style="left:48.3%;top:57.6%;width:4.4%"><img src="team/team_13.webp" alt=""><figcaption class="pn"><strong>Matthieu Porta</strong><span>DEPUTY HEAD OF TSL | FRA</span></figcaption></figure><figure class="pp" data-name="Catherine Teege" data-role="HEAD OF CAMPAIGN | DEU" style="left:56.1%;top:57.6%;width:4.4%"><img src="team/team_14.webp" alt=""><figcaption class="pn"><strong>Catherine Teege</strong><span>HEAD OF CAMPAIGN | DEU</span></figcaption></figure><figure class="pp" data-name="Marianna Topaloglou" data-role="CLIENT PARTNER | GRC" style="left:63.9%;top:57.6%;width:4.4%"><img src="team/team_15.webp" alt=""><figcaption class="pn"><strong>Marianna Topaloglou</strong><span>CLIENT PARTNER | GRC</span></figcaption></figure><figure class="pp" data-name="Jason Tay" data-role="HEAD OF DIGITAL | GHA" style="left:48.3%;top:72.53%;width:4.4%"><img src="team/team_16.webp" alt=""><figcaption class="pn"><strong>Jason Tay</strong><span>HEAD OF DIGITAL | GHA</span></figcaption></figure><figure class="pp" data-name="Noleens Korir" data-role="HEAD OF SOCIAL | KEN" style="left:56.1%;top:72.53%;width:4.4%"><img src="team/team_17.webp" alt=""><figcaption class="pn"><strong>Noleens Korir</strong><span>HEAD OF SOCIAL | KEN</span></figcaption></figure><figure class="pp" data-name="Lebogang Moerane" data-role="HEAD OF SOCIAL | ZAF" style="left:63.9%;top:72.53%;width:4.4%"><img src="team/team_18.webp" alt=""><figcaption class="pn"><strong>Lebogang Moerane</strong><span>HEAD OF SOCIAL | ZAF</span></figcaption></figure><figure class="pp" data-name="Carlos Buenfil" data-role="CHIEF STRATEGY OFFICER | MEX" style="left:23.16%;top:68.62%;width:4.4%"><img src="team/team_19.webp" alt=""><figcaption class="pn"><strong>Carlos Buenfil</strong><span>CHIEF STRATEGY OFFICER | MEX</span></figcaption></figure><figure class="pp" data-name="Luly Nader" data-role="BUSINESS DIRECTOR | MEX" style="left:30.69%;top:68.62%;width:4.4%"><img src="team/team_20.webp" alt=""><figcaption class="pn"><strong>Luly Nader</strong><span>BUSINESS DIRECTOR | MEX</span></figcaption></figure><figure class="pp" data-name="Filipe Bortolotto" data-role="CONTENT MANAGER | BRA" style="left:37.67%;top:68.62%;width:4.4%"><img src="team/team_21.webp" alt=""><figcaption class="pn"><strong>Filipe Bortolotto</strong><span>CONTENT MANAGER | BRA</span></figcaption></figure><figure class="pp" data-name="Mariana Carreon" data-role="SENIOR CLIENT LEAD | MEX" style="left:18.76%;top:83.56%;width:4.4%"><img src="team/team_22.webp" alt=""><figcaption class="pn"><strong>Mariana Carreon</strong><span>SENIOR CLIENT LEAD | MEX</span></figcaption></figure><figure class="pp" data-name="Anahí Garrido" data-role="BRAND STRATEGY DIRECTOR | MEX" style="left:26.56%;top:83.56%;width:4.4%"><img src="team/team_23.webp" alt=""><figcaption class="pn"><strong>Anahí Garrido</strong><span>BRAND STRATEGY DIRECTOR | MEX</span></figcaption></figure><figure class="pp" data-name="Carmen Moreno" data-role="HEAD OF ENTERTAINMENT | MEX" style="left:33.68%;top:83.56%;width:4.4%"><img src="team/team_24.webp" alt=""><figcaption class="pn"><strong>Carmen Moreno</strong><span>HEAD OF ENTERTAINMENT | MEX</span></figcaption></figure><figure class="pp" data-name="Camila Cortes" data-role="INFLUENCER MARKETING LEAD | COL" style="left:41.33%;top:83.68%;width:4.4%"><img src="team/team_25.webp" alt=""><figcaption class="pn"><strong>Camila Cortes</strong><span>INFLUENCER MARKETING LEAD | COL</span></figcaption></figure><figure class="pp" data-name="Laura Armstrong" data-role="APAC INTEGRATED CLIENT PRESIDENT | SGP" style="left:74.2%;top:26.67%;width:4.4%"><img src="team/team_26.webp" alt=""><figcaption class="pn"><strong>Laura Armstrong</strong><span>APAC INTEGRATED CLIENT PRESIDENT | SGP</span></figcaption></figure><figure class="pp" data-name="Mimi Lu" data-role="HEAD OF INSIGHT &amp; INTELLIGENCE | SGP" style="left:82.0%;top:26.67%;width:4.4%"><img src="team/team_27.webp" alt=""><figcaption class="pn"><strong>Mimi Lu</strong><span>HEAD OF INSIGHT &amp; INTELLIGENCE | SGP</span></figcaption></figure><figure class="pp" data-name="Mudit Swarup" data-role="SEA INFLUENCER BUSINESS | THA" style="left:89.8%;top:26.67%;width:4.4%"><img src="team/team_28.webp" alt=""><figcaption class="pn"><strong>Mudit Swarup</strong><span>SEA INFLUENCER BUSINESS | THA</span></figcaption></figure><figure class="pp" data-name="Clay Schouest" data-role="CHIEF STRATEGY OFFICER | SGP" style="left:74.2%;top:41.6%;width:4.4%"><img src="team/team_29.webp" alt=""><figcaption class="pn"><strong>Clay Schouest</strong><span>CHIEF STRATEGY OFFICER | SGP</span></figcaption></figure><figure class="pp" data-name="Ichiro Fujita" data-role="HEAD OF CAMPAIGN | JPN" style="left:82.0%;top:41.6%;width:4.4%"><img src="team/team_30.webp" alt=""><figcaption class="pn"><strong>Ichiro Fujita</strong><span>HEAD OF CAMPAIGN | JPN</span></figcaption></figure><figure class="pp" data-name="Janet Shamilli" data-role="CLIENT DIRECTOR | SGP" style="left:89.8%;top:41.6%;width:4.4%"><img src="team/team_31.webp" alt=""><figcaption class="pn"><strong>Janet Shamilli</strong><span>CLIENT DIRECTOR | SGP</span></figcaption></figure><figure class="pp" data-name="Tara Goh" data-role="MANAGING PARTNER | AUS" style="left:74.2%;top:56.53%;width:4.4%"><img src="team/team_32.webp" alt=""><figcaption class="pn"><strong>Tara Goh</strong><span>MANAGING PARTNER | AUS</span></figcaption></figure><figure class="pp" data-name="Rachel Lin" data-role="SENIOR ACCOUNT DIRECTOR | TWN" style="left:82.0%;top:56.53%;width:4.4%"><img src="team/team_33.webp" alt=""><figcaption class="pn"><strong>Rachel Lin</strong><span>SENIOR ACCOUNT DIRECTOR | TWN</span></figcaption></figure><figure class="pp" data-name="Abigail Goh" data-role="STRATEGY DIRECTOR | SGP" style="left:89.55%;top:56.44%;width:4.4%"><img src="team/team_34.webp" alt=""><figcaption class="pn"><strong>Abigail Goh</strong><span>STRATEGY DIRECTOR | SGP</span></figcaption></figure><figure class="pp" data-name="Jakkaphan Tasniyom" data-role="SENIOR ACCOUNT DIRECTOR | THA" style="left:74.2%;top:71.47%;width:4.4%"><img src="team/team_35.webp" alt=""><figcaption class="pn"><strong>Jakkaphan Tasniyom</strong><span>SENIOR ACCOUNT DIRECTOR | THA</span></figcaption></figure><figure class="pp" data-name="Jeff Cai" data-role="BUSINESS DIRECTOR | CHN" style="left:82.0%;top:71.47%;width:4.4%"><img src="team/team_36.webp" alt=""><figcaption class="pn"><strong>Jeff Cai</strong><span>BUSINESS DIRECTOR | CHN</span></figcaption></figure><figure class="pp" data-name="Vladimir Sosa" data-role="VP, CLIENT LEADERSHIP" style="left:20.1%;top:54.04%;width:4.4%"><img src="team/team_37.webp" alt=""><figcaption class="pn"><strong>Vladimir Sosa</strong><span>VP, CLIENT LEADERSHIP</span></figcaption></figure><figure class="pp" data-name="Emme Furlong" data-role="DIRECTOR, INFLUENCER MARKETING" style="left:4.5%;top:68.94%;width:4.4%"><img src="team/team_38.webp" alt=""><figcaption class="pn"><strong>Emme Furlong</strong><span>DIRECTOR, INFLUENCER MARKETING</span></figcaption></figure><figure class="pp" data-name="Jeremy Jackson" data-role="INTEGRATED STRATEGY" style="left:12.16%;top:68.87%;width:4.4%"><img src="team/team_39.webp" alt=""><figcaption class="pn"><strong>Jeremy Jackson</strong><span>INTEGRATED STRATEGY</span></figcaption></figure></div><div class="tcap" id="tcap" aria-live="polite"></div><div class="tmap-hit"><button class="hit" type="button" aria-label="United States team" aria-pressed="false" data-tf="translate(0.000%,-28.792%) scale(1.455)" style="left:0%;top:0%;width:45%;height:62%"></button><button class="hit" type="button" aria-label="LAC team" aria-pressed="false" data-tf="translate(-33.837%,-160.000%) scale(2.600)" style="left:0%;top:62%;width:45%;height:38%"></button><button class="hit" type="button" aria-label="UK and EMEA team" aria-pressed="false" data-tf="translate(-34.333%,-33.219%) scale(1.447)" style="left:45%;top:0%;width:25%;height:100%"></button><button class="hit" type="button" aria-label="APAC team" aria-pressed="false" data-tf="translate(-44.654%,-31.686%) scale(1.447)" style="left:70%;top:0%;width:30%;height:100%"></button></div><div class="tmap-ctrl"><span class="tmap-hint">Hover or tap a region to zoom in</span><button class="tmap-reset" id="tmap-reset" type="button">Show all</button></div></div>
+  </div>
+</section>
+
+<section class="awards" id="awards">
+  <div class="wrap awards-layout">
+    <div class="awards-sticky">
+      <span class="eyebrow rv">Awards</span>
+      <h2 class="display rv">Our global operational excellence delivers <span class="t">global recognition for effectiveness and impact</span></h2>
+      <p class="lede rv">Recognition across the Americas, EMEA,<br>LAC and APAC.</p>
+    </div>
+    <div>
+      <div class="award-col">
+        <h3>Americas</h3>
+        <ul>
+          <li><div class="award-logo"><img src="awards/aw_Americas_0.webp" alt=""></div><p>Breakthrough Agency of the Year</p></li>
+          <li><div class="award-logo"><img src="awards/aw_Americas_1.webp" alt=""></div><p>Top 25 Most Influential Agencies In the US</p></li>
+          <li><div class="award-logo"><img src="awards/aw_Americas_2.webp" alt=""></div><p>Cannes Grand Prix: Eurofarma Scrolling Therapy</p></li>
+          <li><div class="award-logo"><img src="awards/aw_Americas_3.webp" alt=""></div><p>Best Instagram Presence 2023</p></li>
+          <li><div class="award-logo"><img src="awards/aw_Americas_4.webp" alt=""></div><p>Social Media Single Post &amp; Social Media — Best Use of Celebrity Categories</p></li>
+        </ul>
+      </div>
+      <div class="award-col">
+        <h3>EMEA</h3>
+        <ul>
+          <li><div class="award-logo"><img src="awards/aw_EMEA_0.webp" alt=""></div><p>Agency of the Year (Italy)</p></li>
+          <li><div class="award-logo"><img src="awards/aw_EMEA_1.webp" alt=""></div><p>Creative Digital Agency of the Year (Nigeria)</p></li>
+          <li><div class="award-logo"><img src="awards/aw_EMEA_2.webp" alt=""></div><p>Agency of the Year and Platinum Agency 2023 (Spain)</p></li>
+          <li><div class="award-logo"><img src="awards/aw_EMEA_3.webp" alt=""></div><p>African Agency Network of the Year</p></li>
+          <li><div class="award-logo"><img src="awards/aw_EMEA_4.webp" alt=""></div><p>Agency of the Year (Netherlands)</p></li>
+        </ul>
+      </div>
+      <div class="award-col">
+        <h3>LAC</h3>
+        <ul>
+          <li><div class="award-logo"><img src="awards/aw_LAC_0.webp" alt=""></div><p>13 awards – Brazil, Mexico, Argentina</p></li>
+          <li><div class="award-logo"><img src="awards/aw_LAC_1.webp" alt=""></div><p>Won Pharma Grand Prix (2023) – Argentina, 4 Lions awarded – Argentina, Mexico</p></li>
+          <li><div class="award-logo"><img src="awards/aw_LAC_2.webp" alt=""></div><p>6 Awards, including 2 Grand Clios – Mexico</p></li>
+          <li><div class="award-logo"><img src="awards/aw_LAC_3.webp" alt=""></div><p>5 Awards including Best of Pharma and a Gold Pencil – Mexico, Colombia, Argentina</p></li>
+          <li><div class="award-logo"><img src="awards/aw_LAC_4.webp" alt=""></div><p>3 Golds Mexico, 2 Golds Brazil</p></li>
+        </ul>
+      </div>
+      <div class="award-col">
+        <h3>APAC</h3>
+        <ul>
+          <li><div class="award-logo"><img src="awards/aw_APAC_0.webp" alt=""></div><p>Regional Network of the Year</p></li>
+          <li><div class="award-logo"><img src="awards/aw_APAC_1.webp" alt=""></div><p>54 Awards Across India</p></li>
+          <li><div class="award-logo"><img src="awards/aw_APAC_2.webp" alt=""></div><p>Unfiltered History – 12 Lions</p></li>
+          <li><div class="award-logo"><img src="awards/aw_APAC_3.webp" alt=""></div><p>Dentsu Creative Was Named Agency Of The Year At Cannes Lions In 2022 — First Indian Agency To Win The Coveted Title</p></li>
+          <li><div class="award-logo"><img src="awards/aw_APAC_4.webp" alt=""></div><p>Social &amp; Influencer Behaviour 2024 (New Zealand)</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="presentation">
+  <div class="wrap">
+    <span class="eyebrow rv">Full presentation</span>
+    <h2 class="display rv">The <span class="c">full</span> story</h2>
+    <p class="lede rv">Use the arrows or your keyboard to move through the deck, or <a class="dl" href="https://www.dropbox.com/scl/fo/8jdy7h8yjzj8qjfeeu5sd/AKnnHGq20K1FbwK5yQUZIgs?rlkey=ogam9067s26g49ny46ag9rzb7&e=1&st=nkohuuyx&dl=0" target="_blank" rel="noopener noreferrer">click here to download the PowerPoint file</a>.</p>
+    <div class="viewer rv" tabindex="0" aria-label="Presentation viewer">
+      <div class="viewer-stage">
+        <img id="slide" src="" alt="">
+      </div>
+      <div class="viewer-bar">
+        <button type="button" id="prev" aria-label="Previous slide">&larr; Prev</button>
+        <span id="count"></span>
+        <button type="button" id="next" aria-label="Next slide">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <span class="eyebrow rv">In the news</span>
+    <h2 class="display rv">Recent <span class="c">coverage</span></h2>
+    <div class="news">
+      <a class="news-card featured rv" href="https://www.creatoriq.com/blog/youtube-creator-marketing-guide" target="_blank" rel="noopener noreferrer">
+        <div class="news-thumb"><span class="fb">CreatorIQ</span><img src="https://www.creatoriq.com/hubfs/Screenshot%202026-10-20%20at%2010.34.08%20AM.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+        <div class="news-body">
+          <span class="outlet">CreatorIQ</span>
+          <h4>How to Unlock the YouTube Creator Marketing Opportunity</h4>
+          
+          <p class="feat">Featuring SVP, Influencer Marketing Gary Orellana</p>
+        </div>
+      </a>
+      <a class="news-card rv" href="https://creative.salon/articles/features/five-things-we-learnt-about-dentsu-creative-s-influencer-to-impact-report" target="_blank" rel="noopener noreferrer">
+        <div class="news-thumb"><span class="fb">Creative Salon</span><img src="https://img2.storyblok.com/560x300/f/102932/1240x697/cdb69a55c4/dentsu-attention-economy.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+        <div class="news-body">
+          <span class="outlet">Creative Salon</span>
+          <h4>Five Things We Learned About... Dentsu’s ‘Influence To Impact’ Report</h4>
+          
+          <p class="feat">Featuring Managing Director Julie Chadwick</p>
+        </div>
+      </a>
+      <a class="news-card rv" href="https://www.thedrum.com/opinion/the-science-impact-how-ai-and-neuroscience-are-redefining-content-production" target="_blank" rel="noopener noreferrer">
+        <div class="news-thumb"><span class="fb">The Drum</span><img src="https://thedrum-media.imgix.net/thedrum-prod/s3/parsa.jpg?w=940&ar=default&fit=crop&crop=faces&auto=format" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+        <div class="news-body">
+          <span class="outlet">The Drum</span>
+          <h4>The science of impact: how AI and neuroscience are redefining content production</h4>
+          
+          <p class="feat">Featuring Head of Technology Joe Newcombe</p>
+        </div>
+      </a>
+      <a class="news-card rv" href="https://creative.salon/articles/features/bt-and-dentsu-creative-creative-partnerships-helen-whetton-jessica-tamsedge" target="_blank" rel="noopener noreferrer">
+        <div class="news-thumb"><span class="fb">Creative Salon</span><img src="https://img2.storyblok.com/560x300/f/102932/1240x697/33535d3759/bt-cyber-agile.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+        <div class="news-body">
+          <span class="outlet">Creative Salon</span>
+          <h4>BT Is Tackling Innovation Head-On</h4>
+          <p class="desc">Marketer Helen Whetton and Dentsu Creative’s CEO Jessica Tamsedge discuss business marketing in a social era.</p>
+          
+        </div>
+      </a>
+      <a class="news-card rv" href="https://www.produ.com/mercadeo/noticias/carlos-buenfil-de-dentsu-creative-mexico-ideas-a-la-velocidad/" target="_blank" rel="noopener noreferrer">
+        <div class="news-thumb"><span class="fb">PRODU</span><img src="https://images.produ.com/wp-content/uploads/2025/01/21115624/bigwp-CarlosBuenfilDentsuCreativeMexico.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+        <div class="news-body">
+          <span class="outlet">PRODU</span>
+          <h4>Carlos Buenfil of Dentsu Creative Mexico: Ideas at the speed of the prompt, in a culture that’s already moving on its own</h4>
+          
+          
+        </div>
+      </a>
+      <a class="news-card rv" href="https://www.theguardian.com/media/2026/nov/28/influencer-marketing-advertising-brands-millions-followers-social-media" target="_blank" rel="noopener noreferrer">
+        <div class="news-thumb"><span class="fb">The Guardian</span><img src="https://hermes.media.static.aol.com/media/2026/11/28/d7433b19-85a4-3147-85e5-2800b8b94ff9/85085363-513e-4da5-bf1d-986ff28ef637.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+        <div class="news-body">
+          <span class="outlet">The Guardian</span>
+          <h4>Under the influence: how creator marketing upended advertising</h4>
+          
+          <p class="feat">Featuring DC CEO UK Jessica Tamsedge</p>
+        </div>
+      </a>
+      <a class="news-card rv" href="https://www.buzzfeed.com/business-news/amy-thorne-dentsu-adobe-genstudio-ai-workflows" target="_blank" rel="noopener noreferrer">
+        <div class="news-thumb"><span class="fb">BuzzFeed Business</span><img src="https://cdn.prod.website-files.com/685bbcab484193c76771b26e/69165d6a8bc182c4b01ef3b0_e60408c5-9bdc-4c54-be3c-893623499a7c.webp" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+        <div class="news-body">
+          <span class="outlet">BuzzFeed Business</span>
+          <h4>Dentsu Creative’s Chief Future Officer Drives Client Effectiveness Through AI-Powered Systems</h4>
+          
+          
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="thought">
+  <div class="wrap">
+    <span class="eyebrow rv">Thought leadership</span>
+    <h2 class="display rv">Latest research &amp; <span class="t">perspectives</span></h2>
+    <div class="tl-grid">
+      <a class="tl-card rv" href="https://www.dentsudot.com/sites/dentsu-thought-leadership/documents/preview/329443/Growth-By-Design-Building-Advantage-Through-Alignment" target="_blank" rel="noopener noreferrer" style="--d:0.0s">
+        <div class="tl-cover"><img src="img/growth_s.jpg" alt="Growth By Design cover" style="object-position:center 78%" loading="lazy" referrerpolicy="no-referrer"></div>
+        <div class="tl-body">
+          <h4 class="t">Growth By Design: Building Advantage Through Alignment</h4>
+          <span class="m">Thought leadership</span>
+        </div>
+      </a>
+      <a class="tl-card rv" href="https://www.dentsudot.com/sites/thought-leadership/documents/preview/334104/Dentsu-Consumer-Navigator-US-Edition-Between-Habit-and-Innovation-U-S-Consumers-and-Financial-Services-in-the-Age-of-AI" target="_blank" rel="noopener noreferrer" style="--d:0.1s">
+        <div class="tl-cover"><img src="img/habit_s.jpg" alt="Between Habit and Innovation cover" loading="lazy" referrerpolicy="no-referrer"></div>
+        <div class="tl-body">
+          <h4 class="t">Between Habit and Innovation: U.S. Consumers and Financial Services in the Age of AI</h4>
+          <span class="m">U.S. · Financial services · AI</span>
+        </div>
+      </a>
+      <a class="tl-card rv" href="https://www.dentsudot.com/sites/dentsu-thought-leadership/documents/preview/325635/Dentsu-Consumer-Navigator-APAC-Edition-The-APAC-Consumer-Beverages-Landscape-Q3-2026" target="_blank" rel="noopener noreferrer" style="--d:0.2s">
+        <div class="tl-cover"><img src="img/apac_s.jpg" alt="APAC Consumer Beverages cover" loading="lazy" referrerpolicy="no-referrer"></div>
+        <div class="tl-body">
+          <h4 class="t">Dentsu Consumer Navigator, APAC Edition: The APAC Consumer Beverages Landscape, Q3 2026</h4>
+          <span class="m">Q3 2026</span>
+        </div>
+      </a>
+      <a class="tl-card rv" href="https://www.dentsudot.com/sites/thought-leadership/ThoughtLeadership/317364/dentsu-consumer-navigator-us-edition-how-us-consumers-relationship-with-drinking-is-evolving-july-2026" target="_blank" rel="noopener noreferrer" style="--d:0.3s">
+        <div class="tl-cover"><img src="img/drinking_s.jpg" alt="US consumers and drinking cover" loading="lazy" referrerpolicy="no-referrer"></div>
+        <div class="tl-body">
+          <h4 class="t">How US Consumers’ Relationship with Drinking Is Evolving, July 2026</h4>
+          <span class="m">July 2026</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Diageo x dentsu · Website review draft</span>
+    <a class="totop" href="#top" aria-label="Back to top">
+      <span>Back to top</span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script>
+  var SLIDES = ["slides/p-001.jpg", "slides/p-002.jpg", "slides/p-003.jpg", "slides/p-004.jpg", "slides/p-005.jpg", "slides/p-006.jpg", "slides/p-007.jpg", "slides/p-008.jpg", "slides/p-009.jpg", "slides/p-010.jpg", "slides/p-011.jpg", "slides/p-012.jpg", "slides/p-013.jpg", "slides/p-014.jpg", "slides/p-015.jpg", "slides/p-016.jpg", "slides/p-017.jpg", "slides/p-018.jpg", "slides/p-019.jpg", "slides/p-020.jpg", "slides/p-021.jpg", "slides/p-022.jpg", "slides/p-023.jpg", "slides/p-024.jpg", "slides/p-025.jpg", "slides/p-026.jpg", "slides/p-027.jpg", "slides/p-028.jpg", "slides/p-029.jpg", "slides/p-030.jpg", "slides/p-031.jpg", "slides/p-032.jpg", "slides/p-033.jpg", "slides/p-034.jpg", "slides/p-035.jpg", "slides/p-036.jpg", "slides/p-037.jpg", "slides/p-038.jpg", "slides/p-039.jpg", "slides/p-040.jpg", "slides/p-041.jpg", "slides/p-042.jpg", "slides/p-043.jpg", "slides/p-044.jpg", "slides/p-045.jpg", "slides/p-046.jpg", "slides/p-047.jpg", "slides/p-048.jpg", "slides/p-049.jpg", "slides/p-050.jpg", "slides/p-051.jpg", "slides/p-052.jpg", "slides/p-053.jpg", "slides/p-054.jpg", "slides/p-055.jpg", "slides/p-056.jpg", "slides/p-057.jpg", "slides/p-058.jpg", "slides/p-059.jpg", "slides/p-060.jpg", "slides/p-061.jpg", "slides/p-062.jpg", "slides/p-063.jpg", "slides/p-064.jpg", "slides/p-065.jpg", "slides/p-066.jpg", "slides/p-067.jpg", "slides/p-068.jpg", "slides/p-069.jpg", "slides/p-070.jpg", "slides/p-071.jpg", "slides/p-072.jpg", "slides/p-073.jpg", "slides/p-074.jpg", "slides/p-075.jpg", "slides/p-076.jpg", "slides/p-077.jpg", "slides/p-078.jpg", "slides/p-079.jpg", "slides/p-080.jpg", "slides/p-081.jpg", "slides/p-082.jpg", "slides/p-083.jpg", "slides/p-084.jpg", "slides/p-085.jpg", "slides/p-086.jpg", "slides/p-087.jpg", "slides/p-088.jpg", "slides/p-089.jpg", "slides/p-090.jpg", "slides/p-091.jpg", "slides/p-092.jpg", "slides/p-093.jpg", "slides/p-094.jpg", "slides/p-095.jpg", "slides/p-096.jpg", "slides/p-097.jpg", "slides/p-098.jpg", "slides/p-099.jpg", "slides/p-100.jpg", "slides/p-101.jpg", "slides/p-102.jpg", "slides/p-103.jpg", "slides/p-104.jpg", "slides/p-105.jpg"];
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Strip + logo marquee: duplicate content so the loop is seamless
+  (function(){
+    var logos = document.querySelectorAll('.logos-track');
+    logos.forEach(function(track){ track.innerHTML = track.innerHTML + track.innerHTML; });
+  })();
+
+  // Scroll progress + parallax
+  var progress = document.getElementById('progress');
+  var bg = document.getElementById('parallax-bg');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
+    if (!reduce){
+      var u = document.getElementById('understand');
+      if (u && bg){
+        var r = u.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight){
+          bg.style.transform = 'translateY(' + (-(r.top) * 0.18) + 'px)';
+        }
+      }
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Reveal on scroll + count-up numbers
+  function countUp(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (reduce){ el.textContent = target; return; }
+    var start = null, dur = 1400;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll && e.target.querySelectorAll('[data-count]').forEach(countUp);
+      if (e.target.hasAttribute && e.target.hasAttribute('data-count')) countUp(e.target);
+      io.unobserve(e.target);
+    });
+  }, {threshold: 0.18, rootMargin: '0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.stat').forEach(function(el){ el.classList.add('rv'); });
+
+
+  // Team map: hover / tap a region to zoom in; hover or tap a person to read their name
+  (function(){
+    var map = document.getElementById('tmap');
+    if (!map) return;
+    var layer = document.getElementById('tlayer');
+    var hits = map.querySelectorAll('.hit');
+    var people = map.querySelectorAll('.pp');
+    var reset = document.getElementById('tmap-reset');
+    var cap = document.getElementById('tcap');
+    var pinned = null;
+    function personAt(x, y){
+      for (var i = 0; i < people.length; i++){
+        var r = people[i].getBoundingClientRect();
+        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return people[i];
+      }
+      return null;
+    }
+    function showCap(p){
+      if (!p){ cap.classList.remove('on'); return; }
+      cap.innerHTML = '<strong>' + p.getAttribute('data-name') + '</strong><span>' + p.getAttribute('data-role') + '</span>';
+      cap.classList.add('on');
+    }
+    function zoomTo(hit){
+      layer.style.transform = hit.getAttribute('data-tf');
+      map.classList.add('zoom');
+    }
+    function resetView(){
+      layer.style.transform = 'none';
+      map.classList.remove('zoom');
+      pinned = null;
+      showCap(null);
+      hits.forEach(function(h){ h.setAttribute('aria-pressed','false'); });
+    }
+    hits.forEach(function(h){
+      h.addEventListener('pointerenter', function(e){
+        if (e.pointerType === 'mouse' && !pinned) zoomTo(h);
+      });
+      h.addEventListener('pointerleave', function(e){
+        if (e.pointerType === 'mouse' && !pinned) resetView();
+      });
+      h.addEventListener('pointermove', function(e){
+        if (!map.classList.contains('zoom')) return;
+        showCap(personAt(e.clientX, e.clientY));
+      });
+      h.addEventListener('focus', function(){ if (!pinned) zoomTo(h); });
+      h.addEventListener('blur', function(){ if (!pinned) resetView(); });
+      h.addEventListener('click', function(e){
+        if (map.classList.contains('zoom')){
+          var p = personAt(e.clientX, e.clientY);
+          if (p){ showCap(p); return; }
+        }
+        if (pinned === h){ resetView(); return; }
+        pinned = h;
+        hits.forEach(function(x){ x.setAttribute('aria-pressed', x === h ? 'true' : 'false'); });
+        zoomTo(h);
+      });
+    });
+    reset.addEventListener('click', resetView);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') resetView(); });
+  })();
+
+  // Slide viewer
+  (function(){
+    var i = 0, img = document.getElementById('slide'), count = document.getElementById('count'),
+        prev = document.getElementById('prev'), next = document.getElementById('next');
+    function show(n){
+      if (n < 0 || n >= SLIDES.length) return;
+      i = n; img.src = SLIDES[i]; img.alt = 'Slide ' + (i+1) + ' of ' + SLIDES.length;
+      count.textContent = 'Slide ' + (i+1) + ' of ' + SLIDES.length;
+      prev.disabled = i === 0; next.disabled = i === SLIDES.length - 1;
+    }
+    prev.addEventListener('click', function(){ show(i-1); });
+    next.addEventListener('click', function(){ show(i+1); });
+    document.querySelector('.viewer').addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); show(i+1); }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); show(i-1); }
+    });
+    show(0);
+  })();
+</script>
+</body>
+</html>
