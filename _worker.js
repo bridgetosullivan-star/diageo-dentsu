@@ -42,7 +42,7 @@ function loginPage(error) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const expected = env.SITE_PASSWORD;
+    const expected = 'globalexcellence';
 
     // No password configured: serve the site openly.
     if (!expected) return env.ASSETS.fetch(request);
